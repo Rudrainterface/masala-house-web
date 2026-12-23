@@ -2,17 +2,15 @@
 
 import { m } from "framer-motion";
 import { useEffect, useState, useRef } from "react";
-import { FestiveLights, useFestive } from "@/components/FestiveTheme";
+import { FestiveLights, FestiveStage } from "@/components/FestiveTheme";
 
 export default function Hero() {
   const [typedText, setTypedText] = useState("");
   const fullText = "Unlock the Magic of Flavors in Your Kitchen!";
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
-  const { active: festive, phase } = useFestive();
 
   useEffect(() => {
     let index = 0;
-    // Start typewriter a bit faster
     intervalRef.current = setInterval(() => {
       if (index <= fullText.length) {
         setTypedText(fullText.slice(0, index));
@@ -31,76 +29,56 @@ export default function Hero() {
       id="hero"
       className="relative min-h-screen flex items-center justify-center overflow-hidden"
     >
-      {/* Background - pure CSS, instant render */}
       <div className="absolute inset-0 z-0">
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(135deg, #800020 0%, #4a0010 30%, #2d0008 50%, #800020 70%, #4a0010 100%)",
-          }}
-        />
-        {festive ? (
-          <>
-            <img
-              src="/images/recipes/hyderabadi-biryani.png"
-              alt=""
-              className="festive-hero-photo"
-            />
-            <div className="festive-hero-shade" />
-          </>
-        ) : (
-          <>
-            <div
-              className="absolute inset-0 opacity-10"
-              style={{
-                backgroundImage:
-                  "repeating-radial-gradient(circle at 25% 25%, #FDB813 0, transparent 50px), repeating-radial-gradient(circle at 75% 75%, #DC143C 0, transparent 50px)",
-              }}
-            />
-            <div className="absolute top-20 left-10 w-32 h-32 rounded-full bg-gold/10 blur-3xl" />
-            <div className="absolute bottom-20 right-10 w-48 h-48 rounded-full bg-crimson/10 blur-3xl" />
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-gold/5 blur-3xl" />
-          </>
-        )}
+        <div className="regular-hero-bg absolute inset-0">
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(135deg, #800020 0%, #4a0010 30%, #2d0008 50%, #800020 70%, #4a0010 100%)",
+            }}
+          />
+          <div
+            className="absolute inset-0 opacity-10"
+            style={{
+              backgroundImage:
+                "repeating-radial-gradient(circle at 25% 25%, #FDB813 0, transparent 50px), repeating-radial-gradient(circle at 75% 75%, #DC143C 0, transparent 50px)",
+            }}
+          />
+          <div className="absolute top-20 left-10 w-32 h-32 rounded-full bg-gold/10 blur-3xl" />
+          <div className="absolute bottom-20 right-10 w-48 h-48 rounded-full bg-crimson/10 blur-3xl" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-gold/5 blur-3xl" />
+        </div>
+
+        <div className="festive-hero-bg">
+          <img
+            src="/images/recipes/hyderabadi-biryani.png"
+            alt=""
+            className="festive-hero-photo"
+          />
+          <div className="festive-hero-shade" />
+          <div className="festive-hero-glow" />
+        </div>
       </div>
 
       <FestiveLights />
 
-      {!festive && (
-        <>
-          <div
-            className="absolute top-16 right-16 text-6xl opacity-20"
-            style={{ animation: "spin 20s linear infinite" }}
-          >
-            🌶️
-          </div>
-          <div
-            className="absolute bottom-24 left-16 text-5xl opacity-15"
-            style={{ animation: "spin 25s linear infinite reverse" }}
-          >
-            🫚
-          </div>
-        </>
-      )}
+      <div
+        className="regular-hero-deco absolute top-16 right-16 text-6xl opacity-20"
+        style={{ animation: "spin 20s linear infinite" }}
+      >
+        🌶️
+      </div>
+      <div
+        className="regular-hero-deco absolute bottom-24 left-16 text-5xl opacity-15"
+        style={{ animation: "spin 25s linear infinite reverse" }}
+      >
+        🫚
+      </div>
 
-      {/* Content */}
-      <div className="relative z-10 text-center px-4 max-w-5xl mx-auto">
-        {festive && (
-          <m.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="mb-5"
-          >
-            <p className="mb-2 text-[11px] sm:text-xs tracking-[0.28em] uppercase text-gold">
-              {phase === "newyear" ? "New Year Edit · 2027" : "Festive Edit · 2026"}
-            </p>
-            <p className="font-heading text-2xl sm:text-3xl md:text-4xl text-white">
-              {phase === "newyear" ? "Welcome the new year" : "Season’s greetings"}
-            </p>
-          </m.div>
-        )}
-        {/* Logo - faster entrance */}
+      <FestiveStage />
+
+      <div className="regular-hero relative z-10 text-center px-4 max-w-5xl mx-auto">
         <m.div
           initial={{ opacity: 0, scale: 0.7 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -121,7 +99,6 @@ export default function Hero() {
           </div>
         </m.div>
 
-        {/* Typewriter heading - faster reveal */}
         <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -135,7 +112,6 @@ export default function Hero() {
           </h1>
         </m.div>
 
-        {/* Subtitle - much earlier */}
         <m.p
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
@@ -152,7 +128,6 @@ export default function Hero() {
           </span>
         </m.p>
 
-        {/* CTA Buttons - appear much sooner */}
         <m.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -181,7 +156,6 @@ export default function Hero() {
           </m.a>
         </m.div>
 
-        {/* Trust badges - appear with CTAs */}
         <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -203,9 +177,8 @@ export default function Hero() {
         </m.div>
       </div>
 
-      {/* Scroll indicator - CSS animation only */}
       <div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
+        className="regular-hero-deco absolute bottom-8 left-1/2 -translate-x-1/2"
         style={{ animation: "float 1.5s ease-in-out infinite" }}
       >
         <div className="w-6 h-10 border-2 border-gold/50 rounded-full flex justify-center pt-2">

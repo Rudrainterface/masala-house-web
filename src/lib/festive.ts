@@ -17,3 +17,9 @@ export function getFestivePhase(now = new Date()): FestivePhase {
   const newYearStart = new Date("2027-01-01T00:00:00+05:30");
   return now >= newYearStart ? "newyear" : "christmas";
 }
+
+/** Runs before paint so the festive campaign is visible on first load. */
+export function getFestiveBootScript(): string {
+  const newYearStart = new Date("2027-01-01T00:00:00+05:30").getTime();
+  return `(function(){try{var on=${FESTIVE_ENABLED ? "true" : "false"}&&Date.now()>=${FESTIVE_START.getTime()}&&Date.now()<=${FESTIVE_END.getTime()};var phase=!on?"off":(Date.now()>=${newYearStart}?"newyear":"christmas");document.documentElement.dataset.festive=on?"on":"off";document.documentElement.dataset.festivePhase=phase;}catch(e){}})();`;
+}

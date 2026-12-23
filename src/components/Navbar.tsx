@@ -40,7 +40,7 @@ export default function Navbar() {
       transition={{ duration: 0.6, ease: "easeOut" }}
       className={`site-nav fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
-          ? "bg-maroon/95 backdrop-blur-md shadow-2xl py-2"
+          ? "site-nav-scrolled bg-maroon/95 backdrop-blur-md shadow-2xl py-2"
           : "bg-transparent py-4"
       }`}
     >
@@ -130,7 +130,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3 }}
-            className="md:hidden bg-maroon/98 backdrop-blur-lg overflow-hidden"
+            className="mobile-menu md:hidden bg-maroon/98 backdrop-blur-lg overflow-hidden"
           >
             <div className="px-6 py-6 space-y-4">
               {navLinks.map((link, i) => (

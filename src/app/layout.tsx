@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Playfair_Display, Poppins } from "next/font/google";
+import { getFestiveBootScript } from "@/lib/festive";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -42,12 +43,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${playfair.variable} ${poppins.variable}`}>
+    <html lang="en" className={`${playfair.variable} ${poppins.variable}`} suppressHydrationWarning>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <meta name="theme-color" content="#800020" />
         <meta name="geo.region" content="IN-TG" />
         <meta name="geo.placename" content="Hyderabad" />
+        <script dangerouslySetInnerHTML={{ __html: getFestiveBootScript() }} />
       </head>
       <body className="antialiased font-body">
         {/* Google Analytics (gtag.js) */}
