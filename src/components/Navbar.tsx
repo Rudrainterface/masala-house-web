@@ -56,10 +56,9 @@ export default function Navbar() {
               M
             </span>
             {festive && (
-              <span
-                className="absolute -top-1.5 -right-1.5 h-3.5 w-3.5 rounded-full bg-crimson border border-gold shadow-sm"
-                aria-hidden="true"
-              />
+              <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 rounded-full bg-maroon px-1.5 py-[1px] text-[8px] font-bold tracking-[0.14em] text-gold border border-gold/50">
+                FESTIVE
+              </span>
             )}
           </div>
           <div className="hidden sm:block">

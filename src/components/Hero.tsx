@@ -40,48 +40,65 @@ export default function Hero() {
               "linear-gradient(135deg, #800020 0%, #4a0010 30%, #2d0008 50%, #800020 70%, #4a0010 100%)",
           }}
         />
-        <div
-          className="absolute inset-0 opacity-10"
-          style={{
-            backgroundImage:
-              "repeating-radial-gradient(circle at 25% 25%, #FDB813 0, transparent 50px), repeating-radial-gradient(circle at 75% 75%, #DC143C 0, transparent 50px)",
-          }}
-        />
-        <div className="absolute top-20 left-10 w-32 h-32 rounded-full bg-gold/10 blur-3xl" />
-        <div className="absolute bottom-20 right-10 w-48 h-48 rounded-full bg-crimson/10 blur-3xl" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-gold/5 blur-3xl" />
+        {festive ? (
+          <>
+            <img
+              src="/images/recipes/hyderabadi-biryani.png"
+              alt=""
+              className="festive-hero-photo"
+            />
+            <div className="festive-hero-shade" />
+          </>
+        ) : (
+          <>
+            <div
+              className="absolute inset-0 opacity-10"
+              style={{
+                backgroundImage:
+                  "repeating-radial-gradient(circle at 25% 25%, #FDB813 0, transparent 50px), repeating-radial-gradient(circle at 75% 75%, #DC143C 0, transparent 50px)",
+              }}
+            />
+            <div className="absolute top-20 left-10 w-32 h-32 rounded-full bg-gold/10 blur-3xl" />
+            <div className="absolute bottom-20 right-10 w-48 h-48 rounded-full bg-crimson/10 blur-3xl" />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-gold/5 blur-3xl" />
+          </>
+        )}
       </div>
 
       <FestiveLights />
 
-      {/* Floating decorations - CSS only for GPU perf */}
-      <div
-        className="absolute top-16 right-16 text-6xl opacity-20"
-        style={{ animation: "spin 20s linear infinite" }}
-      >
-        🌶️
-      </div>
-      <div
-        className="absolute bottom-24 left-16 text-5xl opacity-15"
-        style={{ animation: "spin 25s linear infinite reverse" }}
-      >
-        🫚
-      </div>
+      {!festive && (
+        <>
+          <div
+            className="absolute top-16 right-16 text-6xl opacity-20"
+            style={{ animation: "spin 20s linear infinite" }}
+          >
+            🌶️
+          </div>
+          <div
+            className="absolute bottom-24 left-16 text-5xl opacity-15"
+            style={{ animation: "spin 25s linear infinite reverse" }}
+          >
+            🫚
+          </div>
+        </>
+      )}
 
       {/* Content */}
       <div className="relative z-10 text-center px-4 max-w-5xl mx-auto">
         {festive && (
-          <m.p
-            initial={{ opacity: 0, y: -8 }}
+          <m.div
+            initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-5 inline-flex items-center gap-2 rounded-full border border-gold/40 bg-maroon/40 px-4 py-1.5 text-xs sm:text-sm tracking-[0.18em] uppercase text-gold"
+            className="mb-5"
           >
-            <span>✦</span>
-            {phase === "newyear"
-              ? "Happy New Year 2027"
-              : "Season's Greetings from Masala House"}
-            <span>✦</span>
-          </m.p>
+            <p className="mb-2 text-[11px] sm:text-xs tracking-[0.28em] uppercase text-gold">
+              {phase === "newyear" ? "New Year Edit · 2027" : "Festive Edit · 2026"}
+            </p>
+            <p className="font-heading text-2xl sm:text-3xl md:text-4xl text-white">
+              {phase === "newyear" ? "Welcome the new year" : "Season’s greetings"}
+            </p>
+          </m.div>
         )}
         {/* Logo - faster entrance */}
         <m.div
