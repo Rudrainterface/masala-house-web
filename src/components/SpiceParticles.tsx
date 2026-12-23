@@ -41,7 +41,7 @@ export default function SpiceParticles() {
   if (!show) return null;
 
   return (
-    <div className="spice-particles-layer fixed inset-0 pointer-events-none z-[9999]" aria-hidden="true">
+    <div className="fixed inset-0 pointer-events-none z-[9999]" aria-hidden="true">
       {particles.map((p) => (
         <span
           key={p.id}

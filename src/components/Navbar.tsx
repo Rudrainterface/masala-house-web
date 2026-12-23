@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import { m, AnimatePresence } from "framer-motion";
-import { useFestive } from "@/components/FestiveTheme";
 
 const navLinks = [
   { name: "Home", href: "#hero" },
@@ -16,7 +15,6 @@ const navLinks = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const { active: festive } = useFestive();
 
   useEffect(() => {
     let ticking = false;
@@ -38,9 +36,9 @@ export default function Navbar() {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
-      className={`site-nav fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
-          ? "site-nav-scrolled bg-maroon/95 backdrop-blur-md shadow-2xl py-2"
+          ? "bg-maroon/95 backdrop-blur-md shadow-2xl py-2"
           : "bg-transparent py-4"
       }`}
     >
@@ -50,16 +48,11 @@ export default function Navbar() {
           <div
             className={`transition-all duration-500 ${
               scrolled ? "w-10 h-10" : "w-14 h-14"
-            } rounded-full bg-gradient-to-br from-gold to-gold-dark flex items-center justify-center shadow-lg relative`}
+            } rounded-full bg-gradient-to-br from-gold to-gold-dark flex items-center justify-center shadow-lg`}
           >
             <span className="text-maroon font-heading font-black text-lg">
               M
             </span>
-            {festive && (
-              <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 rounded-full bg-maroon px-1.5 py-[1px] text-[8px] font-bold tracking-[0.14em] text-gold border border-gold/50">
-                FESTIVE
-              </span>
-            )}
           </div>
           <div className="hidden sm:block">
             <h1
@@ -130,7 +123,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3 }}
-            className="mobile-menu md:hidden bg-maroon/98 backdrop-blur-lg overflow-hidden"
+            className="md:hidden bg-maroon/98 backdrop-blur-lg overflow-hidden"
           >
             <div className="px-6 py-6 space-y-4">
               {navLinks.map((link, i) => (
