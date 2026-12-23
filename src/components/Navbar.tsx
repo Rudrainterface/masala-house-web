@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { m, AnimatePresence } from "framer-motion";
+import { useFestive } from "@/components/FestiveTheme";
 
 const navLinks = [
   { name: "Home", href: "#hero" },
@@ -15,6 +16,7 @@ const navLinks = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const { active: festive } = useFestive();
 
   useEffect(() => {
     let ticking = false;
@@ -36,7 +38,7 @@ export default function Navbar() {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      className={`site-nav fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
           ? "bg-maroon/95 backdrop-blur-md shadow-2xl py-2"
           : "bg-transparent py-4"
@@ -48,11 +50,17 @@ export default function Navbar() {
           <div
             className={`transition-all duration-500 ${
               scrolled ? "w-10 h-10" : "w-14 h-14"
-            } rounded-full bg-gradient-to-br from-gold to-gold-dark flex items-center justify-center shadow-lg`}
+            } rounded-full bg-gradient-to-br from-gold to-gold-dark flex items-center justify-center shadow-lg relative`}
           >
             <span className="text-maroon font-heading font-black text-lg">
               M
             </span>
+            {festive && (
+              <span
+                className="absolute -top-1.5 -right-1.5 h-3.5 w-3.5 rounded-full bg-crimson border border-gold shadow-sm"
+                aria-hidden="true"
+              />
+            )}
           </div>
           <div className="hidden sm:block">
             <h1

@@ -6,6 +6,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import SpiceParticles from "@/components/SpiceParticles";
 import SectionDivider from "@/components/SectionDivider";
+import { FestiveProvider } from "@/components/FestiveTheme";
 
 // Minimal placeholder to reserve space and avoid layout shift while lazy chunks load
 const sectionPlaceholder = <div className="min-h-[80px]" aria-hidden="true" />;
@@ -22,24 +23,26 @@ const Footer = dynamic(() => import("@/components/Footer"), { ssr: false, loadin
 export default function Home() {
   return (
     <LazyMotion features={domAnimation} strict>
-      <main className="min-h-screen">
-        <SpiceParticles />
-        <Navbar />
-        <Hero />
-        <SectionDivider />
-        <StatsBar />
-        <SectionDivider />
-        <ProductsGrid />
-        <SectionDivider />
-        <StoreGallery />
-        <SectionDivider />
-        <SpecialsTabs />
-        <SectionDivider />
-        <RecipesCarousel />
-        <SectionDivider />
-        <Testimonials />
-        <Footer />
-      </main>
+      <FestiveProvider>
+        <main className="min-h-screen">
+          <SpiceParticles />
+          <Navbar />
+          <Hero />
+          <SectionDivider />
+          <StatsBar />
+          <SectionDivider />
+          <ProductsGrid />
+          <SectionDivider />
+          <StoreGallery />
+          <SectionDivider />
+          <SpecialsTabs />
+          <SectionDivider />
+          <RecipesCarousel />
+          <SectionDivider />
+          <Testimonials />
+          <Footer />
+        </main>
+      </FestiveProvider>
     </LazyMotion>
   );
 }

@@ -2,11 +2,13 @@
 
 import { m } from "framer-motion";
 import { useEffect, useState, useRef } from "react";
+import { FestiveLights, useFestive } from "@/components/FestiveTheme";
 
 export default function Hero() {
   const [typedText, setTypedText] = useState("");
   const fullText = "Unlock the Magic of Flavors in Your Kitchen!";
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  const { active: festive, phase } = useFestive();
 
   useEffect(() => {
     let index = 0;
@@ -50,6 +52,8 @@ export default function Hero() {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-gold/5 blur-3xl" />
       </div>
 
+      <FestiveLights />
+
       {/* Floating decorations - CSS only for GPU perf */}
       <div
         className="absolute top-16 right-16 text-6xl opacity-20"
@@ -66,6 +70,19 @@ export default function Hero() {
 
       {/* Content */}
       <div className="relative z-10 text-center px-4 max-w-5xl mx-auto">
+        {festive && (
+          <m.p
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mb-5 inline-flex items-center gap-2 rounded-full border border-gold/40 bg-maroon/40 px-4 py-1.5 text-xs sm:text-sm tracking-[0.18em] uppercase text-gold"
+          >
+            <span>✦</span>
+            {phase === "newyear"
+              ? "Happy New Year 2027"
+              : "Season's Greetings from Masala House"}
+            <span>✦</span>
+          </m.p>
+        )}
         {/* Logo - faster entrance */}
         <m.div
           initial={{ opacity: 0, scale: 0.7 }}
